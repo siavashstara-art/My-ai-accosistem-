@@ -1,0 +1,61 @@
+<resources>
+    <string name="app_name">AFRINA CREATIVE STUDIO</string>
+    <string name="app_name_fa">استودیوی خلاقیت هوشمند آفرینا</string>
+    <string name="ecosystem_brand">AFRINA AI ECOSYSTEM</string>
+    <string name="ecosystem_brand_fa">اکوسیستم هوش مصنوعی آفرینا</string>
+    <string name="version_label">V1.0 • نسخه اول</string>
+
+    <!-- Navigation & Headers -->
+    <string name="nav_dashboard">داشبورد</string>
+    <string name="nav_dashboard_en">Dashboard</string>
+    <string name="nav_studio">استودیو</string>
+    <string name="nav_studio_en">Studio</string>
+    <string name="nav_characters">شخصیت‌ها</string>
+    <string name="nav_characters_en">Characters</string>
+    <string name="nav_director">کارگردانی</string>
+    <string name="nav_director_en">Director</string>
+    <string name="nav_export">خروجی</string>
+    <string name="nav_export_en">Export</string>
+
+    <!-- Engines -->
+    <string name="engine_story">موتور داستان</string>
+    <string name="engine_story_en">Story Engine</string>
+    <string name="engine_script">موتور سناریو</string>
+    <string name="engine_script_en">Script Engine</string>
+    <string name="engine_director">کارگردان هوشمند</string>
+    <string name="engine_director_en">AI Director</string>
+    <string name="engine_storyboard">استوری‌بورد</string>
+    <string name="engine_storyboard_en">Storyboard Engine</string>
+    <string name="engine_character">خلق شخصیت</string>
+    <string name="engine_character_en">Character Engine</string>
+    <string name="engine_image">تولید تصویر و پوستر</string>
+    <string name="engine_image_en">Image Engine</string>
+    <string name="engine_video">موتور ویدئو</string>
+    <string name="engine_video_en">Video Engine</string>
+    <string name="engine_audio">موتور صدا و گویندگی</string>
+    <string name="engine_audio_en">Audio Engine</string>
+    <string name="engine_social">محتوای شبکه‌های اجتماعی</string>
+    <string name="engine_social_en">Social Content Engine</string>
+    <string name="engine_export">مدیریت و صدور خروجی</string>
+    <string name="engine_export_en">Export Engine</string>
+
+    <!-- Common Actions -->
+    <string name="action_new_project">پروژه جدید</string>
+    <string name="action_new_project_en">New Project</string>
+    <string name="action_generate">تولید با هوش مصنوعی</string>
+    <string name="action_generate_en">Generate with AI</string>
+    <string name="action_save">ذخیره پروژه</string>
+    <string name="action_save_en">Save Project</string>
+    <string name="action_export">دریافت خروجی</string>
+    <string name="action_export_en">Export</string>
+    <string name="action_play_audio">پخش صدای صحنه</string>
+    <string name="action_play_audio_en">Play Voiceover</string>
+    <string name="action_stop_audio">توقف صدا</string>
+    <string name="action_stop_audio_en">Stop Audio</string>
+    <string name="action_copy">کپی در حافظه</string>
+    <string name="action_copy_en">Copy to Clipboard</string>
+    <string name="action_share">اشتراک‌گذاری</string>
+    <string name="action_share_en">Share</string>
+    <string name="action_switch_lang">تغییر زبان (FA / EN)</string>
+    <string name="action_switch_lang_en">Switch Language (FA / EN)</string>
+</resources>

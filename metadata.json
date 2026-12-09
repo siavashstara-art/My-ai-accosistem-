@@ -1,0 +1,6 @@
+{
+  "name": "AFRINA CREATIVE STUDIO",
+  "description": "استودیوی خلاقیت هوشمند آفرینا - Story Engine, Scriptwriting, AI Director, Storyboard & Media Production Studio",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
