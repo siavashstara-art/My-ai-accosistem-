@@ -92,9 +92,14 @@ fun ProductionExportScreen(
     onExportScreenplay: () -> String,
     onExportJson: () -> String,
     onShowToast: (String) -> Unit,
+    onSelectEngineerRole: (com.example.ai.engineer.AccessRole) -> Unit = {},
+    onRunEngineerTask: (String, String, String?, Boolean) -> Unit = { _, _, _, _ -> },
+    onApproveEngineerChange: (String) -> Unit = {},
+    onRollbackEngineer: () -> Unit = {},
+    onAbortEngineer: () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
-    // 0: Export, 1: Image Studio, 2: Video Studio, 3: Audio Studio, 4: Social Studio, 5: Media Library, 6: Settings
+    // 0: Export, 1: Image Studio, 2: Video Studio, 3: Audio Studio, 4: Social Studio, 5: Media Library, 6: Settings, 7: Autonomous Engineer
     var subSection by remember { mutableIntStateOf(0) }
     val isFa = uiState.language == StudioLanguage.FA
     val context = LocalContext.current
@@ -118,7 +123,8 @@ fun ProductionExportScreen(
                 3 to (if (isFa) "استودیو صدا (TTS)" else "Audio Studio"),
                 4 to (if (isFa) "سوشال مدیا" else "Social Studio"),
                 5 to (if (isFa) "کتابخانه رسانه" else "Media Library"),
-                6 to (if (isFa) "تنظیمات و وضعیت" else "Settings & Status")
+                6 to (if (isFa) "تنظیمات و وضعیت" else "Settings & Status"),
+                7 to (if (isFa) "مهندس هوشمند" else "AI Engineer")
             )
             items(tabs) { (idx, title) ->
                 val isSel = subSection == idx
@@ -200,6 +206,14 @@ fun ProductionExportScreen(
             6 -> SettingsAndStatusView(
                 uiState = uiState,
                 isFa = isFa
+            )
+            7 -> AutonomousEngineerView(
+                uiState = uiState,
+                onSelectRole = onSelectEngineerRole,
+                onRunTask = onRunEngineerTask,
+                onApproveChange = onApproveEngineerChange,
+                onRollback = onRollbackEngineer,
+                onAbort = onAbortEngineer
             )
         }
     }

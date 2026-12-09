@@ -136,4 +136,11 @@ object AfrinaAiCore {
             )
         }
     }
+
+    // 13. AUTONOMOUS SOFTWARE ENGINEER (Shared across all 12 AFRINA Ecosystem apps, isolated per appId)
+    object AutonomousEngineer {
+        val orchestrator: com.example.ai.engineer.DevelopmentOrchestrator by lazy {
+            com.example.ai.engineer.DevelopmentOrchestrator()
+        }
+    }
 }

@@ -540,6 +540,92 @@ class StudioViewModel(
         }
     }
 
+    // AUTONOMOUS SOFTWARE ENGINEER (EXECUTION COMMAND 06)
+    fun setEngineerRole(role: com.example.ai.engineer.AccessRole) {
+        _uiState.update { it.copy(engineerRole = role) }
+    }
+
+    fun runAutonomousEngineeringTask(
+        targetPath: String,
+        prompt: String,
+        injectedBuggyOrUnsafeCode: String? = null,
+        isCoreMod: Boolean = false
+    ) {
+        viewModelScope.launch {
+            val role = _uiState.value.engineerRole
+            val token = when (role) {
+                com.example.ai.engineer.AccessRole.MASTER -> "SRV-MASTER-AFRINA-01"
+                com.example.ai.engineer.AccessRole.CLONE -> "SRV-CLONE-01"
+                com.example.ai.engineer.AccessRole.DEVELOPER -> "SRV-DEV-PLUGIN-01"
+            }
+            val orchestrator = com.example.ai.core.AfrinaAiCore.AutonomousEngineer.orchestrator
+            val request = com.example.ai.engineer.EngineeringRequest(
+                appId = "com.afrina.creativestudio",
+                requesterRole = role,
+                serverAuthToken = token,
+                targetFilePath = targetPath,
+                prompt = prompt,
+                isCoreModification = isCoreMod,
+                injectedCodeForSandboxTest = injectedBuggyOrUnsafeCode
+            )
+            val report = orchestrator.executeDevelopmentCycle(request, autoApproveIfMaster = false)
+            _uiState.update {
+                it.copy(
+                    engineerReport = report,
+                    engineerAuditLogs = orchestrator.getAuditLogs().reversed(),
+                    engineerVersions = orchestrator.getVersionHistory("com.afrina.creativestudio").reversed()
+                )
+            }
+            showNotification(report.summary)
+        }
+    }
+
+    fun approveEngineerChange(requestId: String) {
+        val role = _uiState.value.engineerRole
+        val token = if (role == com.example.ai.engineer.AccessRole.MASTER) "SRV-MASTER-AFRINA-01" else "UNAUTHORIZED"
+        val orchestrator = com.example.ai.core.AfrinaAiCore.AutonomousEngineer.orchestrator
+        val res = orchestrator.approvePendingChange(requestId, role, token)
+        res.onSuccess { updated ->
+            _uiState.update {
+                it.copy(
+                    engineerReport = updated,
+                    engineerAuditLogs = orchestrator.getAuditLogs().reversed(),
+                    engineerVersions = orchestrator.getVersionHistory("com.afrina.creativestudio").reversed()
+                )
+            }
+            showNotification(updated.summary)
+        }.onFailure { err ->
+            showNotification(err.message ?: "Approval denied")
+        }
+    }
+
+    fun rollbackEngineerVersion() {
+        val role = _uiState.value.engineerRole
+        val token = if (role == com.example.ai.engineer.AccessRole.MASTER) "SRV-MASTER-AFRINA-01" else "UNAUTHORIZED"
+        val orchestrator = com.example.ai.core.AfrinaAiCore.AutonomousEngineer.orchestrator
+        val res = orchestrator.rollbackLastChange("com.afrina.creativestudio", role, token)
+        res.onSuccess { snap ->
+            _uiState.update {
+                it.copy(
+                    engineerAuditLogs = orchestrator.getAuditLogs().reversed(),
+                    engineerVersions = orchestrator.getVersionHistory("com.afrina.creativestudio").reversed()
+                )
+            }
+            showNotification("Rolled back to ${snap.versionId}")
+        }.onFailure { err ->
+            showNotification(err.message ?: "Rollback failed")
+        }
+    }
+
+    fun abortEngineerOperation() {
+        val orchestrator = com.example.ai.core.AfrinaAiCore.AutonomousEngineer.orchestrator
+        orchestrator.abortCurrentOperation(_uiState.value.engineerRole)
+        _uiState.update {
+            it.copy(engineerAuditLogs = orchestrator.getAuditLogs().reversed())
+        }
+        showNotification(if (_uiState.value.language == StudioLanguage.FA) "عملیات مهندس هوشمند فوراً متوقف شد" else "Autonomous operation aborted")
+    }
+
     fun showNotification(msg: String) {
         _uiState.update { it.copy(notificationMessage = msg) }
     }

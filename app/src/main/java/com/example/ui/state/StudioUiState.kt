@@ -36,5 +36,9 @@ data class StudioUiState(
     val activeEngineAction: String? = null,
     val notificationMessage: String? = null,
     val activeProviderId: String = "afrina_local_engine",
-    val availableProviders: List<AiProvider> = emptyList()
+    val availableProviders: List<AiProvider> = emptyList(),
+    val engineerRole: com.example.ai.engineer.AccessRole = com.example.ai.engineer.AccessRole.MASTER,
+    val engineerReport: com.example.ai.engineer.EngineeringReport? = null,
+    val engineerAuditLogs: List<com.example.ai.engineer.AuditLogEntry> = emptyList(),
+    val engineerVersions: List<com.example.ai.engineer.VersionSnapshot> = emptyList()
 )

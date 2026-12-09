@@ -229,7 +229,14 @@ private fun StudioMainContent(
                         onStopAudio = { viewModel.stopAudio() },
                         onExportScreenplay = { viewModel.exportScreenplayText() },
                         onExportJson = { viewModel.exportProjectJson() },
-                        onShowToast = { viewModel.showNotification(it) }
+                        onShowToast = { viewModel.showNotification(it) },
+                        onSelectEngineerRole = { viewModel.setEngineerRole(it) },
+                        onRunEngineerTask = { path, prompt, injected, isCore ->
+                            viewModel.runAutonomousEngineeringTask(path, prompt, injected, isCore)
+                        },
+                        onApproveEngineerChange = { viewModel.approveEngineerChange(it) },
+                        onRollbackEngineer = { viewModel.rollbackEngineerVersion() },
+                        onAbortEngineer = { viewModel.abortEngineerOperation() }
                     )
                 }
             }
